@@ -667,6 +667,39 @@ def load_previous_by_source() -> Dict[str, List[Dict[str, Any]]]:
     return by_src
 
 
+
+NON_PADEL_TITLE_RE = re.compile(
+    r"(golf|inomhusgolf|trackman|golfsimulator|greenfee|vintertour|tennis|vuxentennis|"
+    r"pickleball|squash|tjejsquash|badminton|bordtennis|pingis|boule|bowling|biljard|"
+    r"dart\b|curling|crossfit|hyrox|yoga|pilates|spinning|cirkeltr[äa]ning|\bmma\b|"
+    r"kl[äa]ttring|bollmaskin|mat\s*best[äa]ll)",
+    re.I,
+)
+NON_PADEL_CLUB_RE = re.compile(
+    r"(golf|tennis|squash|pickleball|badminton|bowling|crossfit|ridklubb|simhall)",
+    re.I,
+)
+
+
+def is_non_padel_event(ev: Dict[str, Any]) -> bool:
+    title = (ev.get("title") or "").strip()
+    club = (ev.get("club") or "").strip()
+    title_l = title.lower()
+    club_l = club.lower()
+    has_padel_in_title = "padel" in title_l
+
+    # Explicit non-padel sport or non-play item in title
+    if not has_padel_in_title and NON_PADEL_TITLE_RE.search(title):
+        return True
+
+    # Pure non-padel venue on multi-sport platforms (e.g. Court22 indoor golf / tennis clubs)
+    if ev.get("source") == "Court22":
+        if not has_padel_in_title and "padel" not in club_l and NON_PADEL_CLUB_RE.search(club):
+            return True
+
+    return False
+
+
 def main() -> None:
     t0 = time.time()
     session = make_session()
@@ -697,15 +730,21 @@ def main() -> None:
             print(f"[ERR] {name} failed: {exc}; falling back to previous cache.")
             evs = prev_by_source.get(name, [])
 
-        # Filter out past events
+        # Filter out past events and non-padel sports (golf, tennis, pickleball, squash, etc.)
         fresh = []
+        dropped_non_padel = 0
         for ev in evs:
+            if is_non_padel_event(ev):
+                dropped_non_padel += 1
+                continue
             try:
                 dt = datetime.fromisoformat(ev["start"])
                 if dt >= cutoff:
                     fresh.append(ev)
             except Exception:
                 continue
+        if dropped_non_padel:
+            print(f"[FILTER] {name}: dropped {dropped_non_padel} non-padel events")
 
         counts[name] = len(fresh)
         all_events.extend(fresh)
