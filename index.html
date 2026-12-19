@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PadelRadar – Svenska padelturneringar &amp; event</title>
+  <meta name="description" content="Samlar svenska padelturneringar, Americano, Mexicano, vinnarbana och klubbevent från MATCHi, RankedIn, Playtomic och Court22." />
+  <meta name="theme-color" content="#0b0f1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PadelRadar" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand">
+          <img src="./icons/icon-192.png" alt="PadelRadar" class="brand-icon" width="38" height="38" />
+          <div class="brand-text">
+            <h1>PadelRadar</h1>
+            <p class="subtitle" id="statusSubtitle">Laddar svenska padelevent…</p>
+          </div>
+        </div>
+        <button id="refreshBtn" class="icon-btn" type="button" title="Uppdatera lista" aria-label="Uppdatera lista">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="location-bar" aria-label="Område och Nära mig">
+        <div class="location-row">
+          <button id="nearMeBtn" class="near-me-btn" type="button">
+            <span class="btn-icon" aria-hidden="true">📍</span>
+            <span id="nearMeLabel">Nära mig</span>
+          </button>
+
+          <button id="areaPickerBtn" class="area-btn" type="button">
+            <span class="btn-icon" aria-hidden="true">🗺️</span>
+            <span id="areaPickerLabel">Hela Sverige</span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+
+          <button id="resetAreaBtn" class="reset-area-btn hidden" type="button" title="Visa hela Sverige">
+            Hela Sverige
+          </button>
+        </div>
+
+        <div id="gpsControls" class="gps-controls hidden">
+          <div class="radius-pills" id="radiusPills" role="group" aria-label="Välj radie">
+            <button type="button" class="pill-sm" data-radius="10">10 km</button>
+            <button type="button" class="pill-sm" data-radius="25">25 km</button>
+            <button type="button" class="pill-sm active" data-radius="50">50 km</button>
+            <button type="button" class="pill-sm" data-radius="100">100 km</button>
+            <button type="button" class="pill-sm" data-radius="200">200 km</button>
+          </div>
+          <div class="sort-toggle" role="group" aria-label="Sortering">
+            <button type="button" class="sort-btn active" data-sort="date">Datum</button>
+            <button type="button" class="sort-btn" data-sort="distance">Närmast</button>
+          </div>
+        </div>
+
+        <p id="geoFeedback" class="geo-feedback hidden" role="status"></p>
+      </section>
+
+      <section class="filters-section" aria-label="Filter">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Sök klubb, stad, Americano, turnering…"
+            autocomplete="off"
+            aria-label="Sök event"
+          />
+          <button id="clearSearchBtn" class="clear-search hidden" type="button" aria-label="Rensa sökning">×</button>
+        </div>
+
+        <div class="chip-row" id="categoryChips" role="group" aria-label="Typ av event"></div>
+        <div class="chip-row" id="dateChips" role="group" aria-label="Datumfilter"></div>
+        <div class="chip-row" id="sourceChips" role="group" aria-label="App och sparade"></div>
+      </section>
+
+      <div class="results-meta">
+        <span id="resultsCount">0 event</span>
+        <button id="clearAllFiltersBtn" class="text-link hidden" type="button">Rensa filter</button>
+      </div>
+
+      <section id="eventsFeed" class="events-feed" aria-live="polite">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Hämtar turneringar och klubbevent…</p>
+        </div>
+      </section>
+
+      <div id="loadMoreWrap" class="load-more-wrap hidden">
+        <button id="loadMoreBtn" class="load-more-btn" type="button">Visa fler event</button>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>PadelRadar uppdateras automatiskt var 6:e timme från MATCHi, RankedIn, Playtomic &amp; Court22.</p>
+    </footer>
+  </div>
+
+  <div id="areaModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="areaModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="areaModalTitle">Välj områden</h2>
+          <p class="modal-sub">Dina val sparas automatiskt på enheten.</p>
+        </div>
+        <button id="closeAreaModalBtn" class="icon-btn" type="button" aria-label="Stäng">✕</button>
+      </div>
+
+      <div class="modal-search-wrap">
+        <input id="areaSearchInput" type="search" placeholder="Sök län eller stad (t.ex. Skåne, Täby, Göteborg)…" autocomplete="off" />
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-group">
+          <div class="modal-group-head">
+            <h3>Län i Sverige</h3>
+            <button id="clearAreasModalBtn" class="text-link" type="button">Hela Sverige</button>
+          </div>
+          <div id="regionGrid" class="area-grid"></div>
+        </div>
+
+        <div class="modal-group">
+          <h3>Specifika städer / orter</h3>
+          <div id="cityGrid" class="area-grid compact"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="applyAreasBtn" class="primary-btn" type="button">Visa valda områden</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
