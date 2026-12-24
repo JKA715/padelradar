@@ -1,52 +1,14 @@
 {
-  "updatedAt": "2026-12-24T14:32:51.090528+01:00",
-  "totalEvents": 965,
+  "updatedAt": "2026-12-24T23:37:30.516009+01:00",
+  "totalEvents": 964,
   "countsBySource": {
     "RankedIn": 64,
-    "MATCHi": 665,
+    "MATCHi": 663,
     "Playtomic": 11,
-    "Court22": 225
+    "Court22": 226
   },
   "geoMappedPercent": 98.9,
   "events": [
-    {
-      "id": "matchi-154020-2026-12-24-1630",
-      "source": "MATCHi",
-      "title": "Arla padel",
-      "category": "Öppet spel",
-      "start": "2026-12-24T16:30:00+01:00",
-      "end": "2026-12-24T18:00:00+01:00",
-      "club": "Götene Padelcenter",
-      "city": "Götene",
-      "region": "Västra Götaland",
-      "lat": 58.5269,
-      "lng": 13.4944,
-      "level": "Alla nivåer",
-      "spotsTaken": 0,
-      "spotsTotal": 4,
-      "price": "0 kr",
-      "status": null,
-      "url": "https://www.matchi.se/facilities/gotenepadelcenter?date=&sport=#ClassActivity-154020"
-    },
-    {
-      "id": "matchi-35124-2026-12-24-1900",
-      "source": "MATCHi",
-      "title": "Lunch Padel för MATCHi Anställda (Padel Arena Frihamnen)",
-      "category": "Öppet spel",
-      "start": "2026-12-24T19:00:00+01:00",
-      "end": "2026-12-24T21:00:00+01:00",
-      "club": "MATCHi TK - Test Venue",
-      "city": "Kiruna",
-      "region": "Norrbotten",
-      "lat": 67.8558,
-      "lng": 20.2253,
-      "level": "Alla nivåer",
-      "spotsTaken": 0,
-      "spotsTotal": 8,
-      "price": "0 kr",
-      "status": null,
-      "url": "https://www.matchi.se/facilities/matchitk?date=&sport=#ClassActivity-35124"
-    },
     {
       "id": "court22-553de532-b529-441b-bfbb-121145fe2ea2",
       "source": "Court22",
@@ -217,25 +179,6 @@
       "price": null,
       "status": null,
       "url": "https://share.court22.com/event/c3ffe790-5be3-4df4-ac17-84171fc79f13"
-    },
-    {
-      "id": "court22-647006ee-ef23-412b-9b5d-c938045c6e06",
-      "source": "Court22",
-      "title": "Aktiv Senior padel med socialt inslag",
-      "category": "Öppet spel",
-      "start": "2026-12-25T09:30:00+01:00",
-      "end": "2026-12-25T11:30:00+01:00",
-      "club": "Munkedal Padelcenter",
-      "city": "Munkedal",
-      "region": "Västra Götaland",
-      "lat": 57.7089,
-      "lng": 11.9746,
-      "level": null,
-      "spotsTaken": null,
-      "spotsTotal": null,
-      "price": null,
-      "status": null,
-      "url": "https://share.court22.com/event/647006ee-ef23-412b-9b5d-c938045c6e06"
     },
     {
       "id": "matchi-69031-2026-12-25-0930",
@@ -504,6 +447,25 @@
       "url": "https://www.matchi.se/facilities/jarfallapadel?date=&sport=#ClassActivity-133492"
     },
     {
+      "id": "court22-8b42d6d7-e17c-4613-8e3f-021b1c32fe01",
+      "source": "Court22",
+      "title": "60 min PT-pass med Victor",
+      "category": "Träning / Event",
+      "start": "2026-12-25T10:30:00+01:00",
+      "end": "2026-12-25T11:30:00+01:00",
+      "club": "Jägarvallen Padel",
+      "city": "Linköping",
+      "region": "Östergötland",
+      "lat": 58.4108,
+      "lng": 15.6214,
+      "level": null,
+      "spotsTaken": null,
+      "spotsTotal": null,
+      "price": null,
+      "status": null,
+      "url": "https://share.court22.com/event/8b42d6d7-e17c-4613-8e3f-021b1c32fe01"
+    },
+    {
       "id": "matchi-156674-2026-12-25-1030",
       "source": "MATCHi",
       "title": "JuldagsPadel - fasta lag 3-5",
@@ -540,25 +502,6 @@
       "price": "150 kr",
       "status": "Fullbokad",
       "url": "https://www.matchi.se/facilities/Nordicwellnesskungsbacka?date=&sport=#ClassActivity-156672"
-    },
-    {
-      "id": "court22-74dacebf-0383-4bc9-bf61-0d041b9bbd2d",
-      "source": "Court22",
-      "title": "Matchträning med Victor nivå 4-6",
-      "category": "Träning / Event",
-      "start": "2026-12-25T10:30:00+01:00",
-      "end": "2026-12-25T12:00:00+01:00",
-      "club": "Jägarvallen Padel",
-      "city": "Linköping",
-      "region": "Östergötland",
-      "lat": 58.4108,
-      "lng": 15.6214,
-      "level": "4-6",
-      "spotsTaken": null,
-      "spotsTotal": null,
-      "price": null,
-      "status": null,
-      "url": "https://share.court22.com/event/74dacebf-0383-4bc9-bf61-0d041b9bbd2d"
     },
     {
       "id": "court22-a4910127-d6c6-4445-8103-a0a2bc61e11b",
@@ -808,6 +751,25 @@
       "url": "https://www.matchi.se/facilities/we4padel?date=&sport=#ClassActivity-100291"
     },
     {
+      "id": "court22-e4f7fd9d-3417-4dd2-b98e-f2b0dbcabe5b",
+      "source": "Court22",
+      "title": "60 min PT-pass med Victor",
+      "category": "Träning / Event",
+      "start": "2026-12-25T11:30:00+01:00",
+      "end": "2026-12-25T12:30:00+01:00",
+      "club": "Jägarvallen Padel",
+      "city": "Linköping",
+      "region": "Östergötland",
+      "lat": 58.4108,
+      "lng": 15.6214,
+      "level": null,
+      "spotsTaken": null,
+      "spotsTotal": null,
+      "price": null,
+      "status": null,
+      "url": "https://share.court22.com/event/e4f7fd9d-3417-4dd2-b98e-f2b0dbcabe5b"
+    },
+    {
       "id": "matchi-96836-2026-12-25-1130",
       "source": "MATCHi",
       "title": "HemvändarMexicano Juldagen (Nivå 3-5)",
@@ -1053,6 +1015,25 @@
       "price": "99 kr",
       "status": null,
       "url": "https://www.matchi.se/facilities/molndalpadel?date=&sport=#ClassActivity-118440"
+    },
+    {
+      "id": "court22-8762a530-9952-440b-9e1b-341750731b63",
+      "source": "Court22",
+      "title": "Vinnarbana - Alla välkomna",
+      "category": "Vinnarbana",
+      "start": "2026-12-25T12:30:00+01:00",
+      "end": "2026-12-25T14:00:00+01:00",
+      "club": "O2 ARENA Örebro",
+      "city": "Örebro",
+      "region": "Örebro",
+      "lat": 59.2753,
+      "lng": 15.2134,
+      "level": null,
+      "spotsTaken": null,
+      "spotsTotal": null,
+      "price": null,
+      "status": null,
+      "url": "https://share.court22.com/event/8762a530-9952-440b-9e1b-341750731b63"
     },
     {
       "id": "matchi-155606-2026-12-25-1300",
@@ -3901,7 +3882,7 @@
       "spotsTaken": null,
       "spotsTotal": null,
       "price": null,
-      "status": "Anmälan öppen",
+      "status": null,
       "url": "https://www.rankedin.com/tournament/76794/x-mas-open-by-bjorkstadens-padelcenter"
     },
     {
@@ -7232,7 +7213,7 @@
     {
       "id": "rankedin-73415",
       "source": "RankedIn",
-      "title": "TK Open vol. 13 Mellandagsspelen 2026 [B/C/D/MIX + H45/H55]",
+      "title": "TK Open vol. 13 Mellandagsspelen 2026 [B/C/D/MIX + H55]",
       "category": "Turnering",
       "start": "2026-12-28T10:00:00+01:00",
       "end": "2026-12-30T20:00:00+01:00",
@@ -7246,7 +7227,7 @@
       "spotsTotal": null,
       "price": null,
       "status": "Anmälan öppen",
-      "url": "https://www.rankedin.com/tournament/73415/tk-open-vol-13-mellandagsspelen-2026-b-c-d-mix-h45-h55"
+      "url": "https://www.rankedin.com/tournament/73415/tk-open-vol-13-mellandagsspelen-2026-b-c-d-mix-h55"
     },
     {
       "id": "court22-402ade67-49f7-47ae-8d31-1256440f3c1e",
