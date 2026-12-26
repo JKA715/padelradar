@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-25T23:38:39.064620+01:00",
-  "totalEvents": 934,
+  "updatedAt": "2026-12-26T06:16:15.037415+01:00",
+  "totalEvents": 937,
   "countsBySource": {
     "RankedIn": 64,
     "MATCHi": 627,
     "Playtomic": 16,
-    "Court22": 227
+    "Court22": 230
   },
   "geoMappedPercent": 98.8,
   "events": [
@@ -15951,6 +15951,25 @@
       "url": "https://www.matchi.se/facilities/nordicwellnesshogsbo?date=&sport=#ClassActivity-94157"
     },
     {
+      "id": "court22-eaadebc3-8b57-4d99-bbf9-133dcd2800eb",
+      "source": "Court22",
+      "title": "Aktiv Senior padel med socialt inslag",
+      "category": "Öppet spel",
+      "start": "2027-01-01T09:30:00+01:00",
+      "end": "2027-01-01T11:30:00+01:00",
+      "club": "Munkedal Padelcenter",
+      "city": "Munkedal",
+      "region": "Västra Götaland",
+      "lat": 57.7089,
+      "lng": 11.9746,
+      "level": null,
+      "spotsTaken": null,
+      "spotsTotal": null,
+      "price": null,
+      "status": null,
+      "url": "https://share.court22.com/event/eaadebc3-8b57-4d99-bbf9-133dcd2800eb"
+    },
+    {
       "id": "matchi-139919-2027-01-01-0930",
       "source": "MATCHi",
       "title": "Lagmexicano nivå 3-6 fredag!",
@@ -16122,6 +16141,25 @@
       "url": "https://www.matchi.se/facilities/padelarenafrihamnen?date=&sport=#ClassActivity-137150"
     },
     {
+      "id": "court22-efe44d82-3ba9-4931-b80f-d3874a9f2d37",
+      "source": "Court22",
+      "title": "🎾 PT-PASS PÅ ONYX PADEL – TRÄNA MED ADAM!",
+      "category": "Träning / Event",
+      "start": "2027-01-01T12:00:00+01:00",
+      "end": "2027-01-01T13:00:00+01:00",
+      "club": "Onyx Padel",
+      "city": "Avesta",
+      "region": "Dalarna",
+      "lat": 60.1453,
+      "lng": 16.1683,
+      "level": null,
+      "spotsTaken": null,
+      "spotsTotal": null,
+      "price": null,
+      "status": null,
+      "url": "https://share.court22.com/event/efe44d82-3ba9-4931-b80f-d3874a9f2d37"
+    },
+    {
       "id": "matchi-118440-2027-01-01-1230",
       "source": "MATCHi",
       "title": "Mexicano Fredag lunch: Nivå 3-5 !",
@@ -16291,6 +16329,25 @@
       "price": "85 kr",
       "status": null,
       "url": "https://www.matchi.se/facilities/nordicwellnesskarlstadstrand?date=&sport=#ClassActivity-84303"
+    },
+    {
+      "id": "court22-128e2f60-fa94-4780-af7f-f0b36d4f95c5",
+      "source": "Court22",
+      "title": "Vinnarbana nivå 3-4",
+      "category": "Vinnarbana",
+      "start": "2027-01-01T15:30:00+01:00",
+      "end": "2027-01-01T17:00:00+01:00",
+      "club": "O2 ARENA Örebro",
+      "city": "Örebro",
+      "region": "Örebro",
+      "lat": 59.2753,
+      "lng": 15.2134,
+      "level": "3-4",
+      "spotsTaken": null,
+      "spotsTotal": null,
+      "price": null,
+      "status": null,
+      "url": "https://share.court22.com/event/128e2f60-fa94-4780-af7f-f0b36d4f95c5"
     },
     {
       "id": "matchi-103340-2027-01-01-1600",
